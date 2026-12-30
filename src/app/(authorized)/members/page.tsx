@@ -12,7 +12,6 @@ import {
 } from "@/components/page-layout";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { cn } from "@/lib/utils";
 import { clientApi } from "@/trpc/client";
 import { parseAsStringEnum, useQueryState } from "nuqs";
 
@@ -38,6 +37,7 @@ export default function MembersPage() {
     <>
       <PageLayout className="overflow-hidden">
         <Tabs
+          className="min-h-0 flex-1"
           value={activeTab}
           onValueChange={(value) => setActiveTab(value as MembersTabs)}
         >
@@ -46,12 +46,7 @@ export default function MembersPage() {
               <PageLayoutHeaderTitle>Member Management</PageLayoutHeaderTitle>
             </PageLayoutHeaderContent>
           </PageLayoutHeader>
-          <PageLayoutContent
-            className={cn(
-              "w-full px-(--page-gutter) grid grid-rows-[auto_1fr] overflow-hidden",
-              "max-h-[calc(100dvh-var(--page-header-h))] h-[calc(100dvh-var(--page-header-h))]",
-            )}
-          >
+          <PageLayoutContent className="w-full px-(--page-gutter) grid grid-rows-[auto_1fr] overflow-hidden">
             <TabsList className="grid grid-cols-3 sm:w-1/2 mb-7 min-w-fit">
               <TabsTrigger value={MembersTabs.volunteers}>
                 Volunteers
@@ -76,21 +71,24 @@ export default function MembersPage() {
             <TabsContent
               keepMounted
               value={MembersTabs.volunteers}
-              className={cn(activeTab !== MembersTabs.volunteers && "hidden")}
-              render={<ViewVolunteersView />}
-            />
+              className="min-h-0"
+            >
+              <ViewVolunteersView />
+            </TabsContent>
             <TabsContent
               keepMounted
               value={MembersTabs.users}
-              className={cn(activeTab !== MembersTabs.users && "hidden")}
-              render={<ViewUsersView />}
-            />
+              className="min-h-0"
+            >
+              <ViewUsersView />
+            </TabsContent>
             <TabsContent
               keepMounted
               value={MembersTabs.verification}
-              className={cn(activeTab !== MembersTabs.verification && "hidden")}
-              render={<VerifyUsersView />}
-            />
+              className="min-h-0"
+            >
+              <VerifyUsersView />
+            </TabsContent>
           </PageLayoutContent>
         </Tabs>
       </PageLayout>
